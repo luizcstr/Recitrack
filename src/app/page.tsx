@@ -3,7 +3,8 @@ import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { HowItWorks } from "@/components/sections/how-it-works";
-import { TrackingDemo } from "@/components/sections/tracking-demo";
+import { AppPreview } from "@/components/sections/app-preview";
+import { Vehicles } from "@/components/sections/vehicles";
 import { Plans } from "@/components/sections/plans";
 import { About } from "@/components/sections/about";
 import { Faq } from "@/components/sections/faq";
@@ -21,9 +22,10 @@ export default function Home() {
       </Suspense>
       <main id="conteudo">
         <Hero />
+        <Vehicles />
         <Services />
+        <AppPreview />
         <HowItWorks />
-        <TrackingDemo />
         <Plans />
         <About />
         <Faq />

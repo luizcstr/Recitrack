@@ -111,23 +111,6 @@ export const services: Service[] = [
   },
 ];
 
-export type Segment = { id: string; title: string; description: string; confirmed: boolean };
-
-export const segments: Segment[] = [
-  {
-    id: "pf",
-    title: "Para você",
-    description: "Carros e motos particulares, com acompanhamento simples pelo celular.",
-    confirmed: false,
-  },
-  {
-    id: "frotas",
-    title: "Para empresas e frotas",
-    description: "Visão de todos os veículos em um só lugar para organizar rotas e equipes.",
-    confirmed: false,
-  },
-];
-
 export type Faq = { q: string; a: string; confirmed: boolean };
 
 export const faqs: Faq[] = [

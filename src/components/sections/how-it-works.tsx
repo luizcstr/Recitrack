@@ -11,7 +11,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="como-title" className="border-y border-line bg-ink-2 py-24 lg:py-28">
+    <section aria-labelledby="como-title" className="py-24 lg:py-28">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading id="como-title" eyebrow="Como funciona" title="Três passos para começar." />

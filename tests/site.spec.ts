@@ -6,7 +6,7 @@ test.describe("Página inicial", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Recitrack/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("radar");
-    for (const id of ["servicos", "demonstracao", "sobre", "faq", "orcamento"]) {
+    for (const id of ["veiculos", "servicos", "demonstracao", "sobre", "faq", "orcamento"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -17,7 +17,6 @@ test.describe("Página inicial", () => {
     await page.goto("/");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .exclude(".maplibregl-canvas")
       .analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
@@ -61,16 +60,20 @@ test.describe("Formulário de orçamento", () => {
   });
 });
 
-test.describe("Demonstração no mapa", () => {
-  test("carrega o mapa e permite pausar e retomar", async ({ page }) => {
-    await page.goto("/#demonstracao");
-    const toggle = page.getByRole("button", { name: /simulação/ });
-    await expect(toggle).toBeEnabled({ timeout: 15_000 });
-    await expect(page.locator(".maplibregl-canvas")).toBeVisible();
-    const label = await toggle.textContent();
-    await toggle.click();
-    await expect(toggle).not.toHaveText(label!);
-    await expect(page.getByRole("progressbar")).toBeVisible();
+test.describe("Fotos e plataforma", () => {
+  test("hero usa foto otimizada com prioridade e sem mapa ao vivo", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("#inicio img");
+    await expect(hero).toHaveAttribute("src", /_next\/image/);
+    await expect(hero).toHaveAttribute("fetchpriority", "high");
+    await expect(page.locator(".maplibregl-canvas")).toHaveCount(0);
+  });
+
+  test("cartões de veículos levam ao contato", async ({ page }) => {
+    await page.goto("/#veiculos");
+    const cards = page.locator("#veiculos li a");
+    await expect(cards).toHaveCount(4);
+    await expect(cards.first()).toHaveAttribute("href", /orcamento|wa\.me/);
   });
 });
 

@@ -1,6 +1,8 @@
 # Site Recitrack Rastreamento
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · MapLibre GL JS · Playwright.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Playwright.
+
+Fotos de veículos: Unsplash (licença livre para uso comercial), créditos em `src/config/images.ts`. A demonstração da plataforma é uma ilustração estática (sem mapa ao vivo), a pedido.
 
 ## Comandos
 - `npm run dev` — desenvolvimento em http://localhost:3000

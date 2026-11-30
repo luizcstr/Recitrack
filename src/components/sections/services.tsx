@@ -1,4 +1,6 @@
-import { services, segments } from "@/config/site";
+import Image from "next/image";
+import { photos } from "@/config/images";
+import { services } from "@/config/site";
 import { serviceIcons } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -9,7 +11,7 @@ export function Services() {
   return (
     <section id="servicos" aria-labelledby="servicos-title" className="relative py-24 lg:py-32">
       <div className="container-x">
-        <SectionHeading id="servicos-title" eyebrow="Serviços" title="Proteção e controle na palma da mão.">
+        <SectionHeading id="servicos-title" eyebrow="Serviços" title="Proteção e controle para o seu dia a dia.">
           Recursos pensados para você saber onde o veículo está e agir rápido quando precisar.
         </SectionHeading>
 
@@ -34,11 +36,12 @@ export function Services() {
                     <h3 className={cn("mt-8 font-display text-xl font-semibold", i === 0 && "lg:text-3xl")}>{s.title}</h3>
                     <p className="mt-3 leading-relaxed text-fg-muted">{s.description}</p>
                     {i === 0 && (
-                      <div aria-hidden className="mt-auto hidden pt-10 lg:block">
-                        <div className="relative h-40 overflow-hidden rounded-2xl border border-line bg-ink-2 bg-grid [background-size:24px_24px]">
-                          <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal" />
-                          <span className="ping-soft absolute left-1/2 top-1/2 -ml-1.5 -mt-1.5 size-3 rounded-full bg-signal" />
-                        </div>
+                      <div aria-hidden className="relative mt-auto hidden h-44 overflow-hidden rounded-2xl border border-line lg:mt-10 lg:block">
+                        <Image src={photos.hero.src} alt="" fill sizes="360px" quality={70} className="object-cover" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-panel/80 to-transparent" />
+                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] text-signal backdrop-blur">
+                          <span className="size-1.5 rounded-full bg-signal" /> Localizado
+                        </span>
                       </div>
                     )}
                   </article>
@@ -48,22 +51,6 @@ export function Services() {
           })}
         </ul>
 
-        <div className="mt-20 grid gap-4 md:grid-cols-2">
-          {segments.map((seg, i) => (
-            <Reveal key={seg.id} delay={i * 0.08}>
-              <article className="relative h-full overflow-hidden rounded-3xl border border-line p-8 lg:p-10">
-                <div aria-hidden className="absolute -right-16 -top-16 size-56 rounded-full border border-signal/20" />
-                <div aria-hidden className="absolute -right-6 -top-6 size-32 rounded-full border border-signal/30" />
-                <div className="flex items-center gap-3">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-dim">0{i + 1}</p>
-                  {!seg.confirmed && <Pending />}
-                </div>
-                <h3 className="display mt-4 text-3xl font-semibold">{seg.title}</h3>
-                <p className="mt-3 max-w-md leading-relaxed text-fg-muted">{seg.description}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

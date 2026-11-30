@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { photos } from "@/config/images";
 import { Logo } from "@/components/logo";
 import { InstagramIcon } from "@/components/icons";
 import { Pending } from "@/components/ui/pending";
@@ -22,8 +23,9 @@ export async function Footer() {
           <p className="font-mono text-xs uppercase tracking-widest text-fg-dim">Navegação</p>
           <ul className="mt-4 space-y-2 text-sm">
             {[
+              ["#veiculos", "Soluções"],
               ["#servicos", "Serviços"],
-              ["#demonstracao", "Demonstração"],
+              ["#demonstracao", "Plataforma"],
               ["#sobre", "Sobre"],
               ["#faq", "Dúvidas"],
               ["#orcamento", "Orçamento"],
@@ -56,6 +58,20 @@ export async function Footer() {
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-fg-dim sm:flex-row sm:justify-between">
           <p>© {year} {site.name}. Todos os direitos reservados.</p>
           <p className="inline-flex items-center gap-2">CNPJ <Pending /></p>
+        </div>
+        <div className="container-x pb-6 text-xs text-fg-dim">
+          <p>
+            Fotos:{" "}
+            {Object.values(photos).map((p, i, all) => (
+              <span key={p.page}>
+                <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-fg-muted hover:underline">
+                  {p.credit}
+                </a>
+                {i < all.length - 1 ? ", " : ""}
+              </span>
+            ))}{" "}
+            no Unsplash.
+          </p>
         </div>
       </div>
     </footer>

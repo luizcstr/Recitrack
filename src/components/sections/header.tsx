@@ -2,6 +2,7 @@
 
 import { Menu, X, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { Logo } from "@/components/logo";
 import { WhatsappCta } from "@/components/whatsapp-cta";
 import { Button } from "@/components/ui/button";
@@ -9,8 +10,9 @@ import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const nav = [
+  { href: "#veiculos", label: "Soluções" },
   { href: "#servicos", label: "Serviços" },
-  { href: "#demonstracao", label: "Demonstração" },
+  { href: "#demonstracao", label: "Plataforma" },
   { href: "#sobre", label: "Sobre" },
   { href: "#faq", label: "Dúvidas" },
   { href: "#orcamento", label: "Orçamento" },
@@ -19,6 +21,7 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -78,7 +81,7 @@ export function Header() {
           type="button"
           className="grid size-11 place-items-center rounded-full border border-line-strong lg:hidden"
           aria-expanded={open}
-          aria-controls="menu-mobile"
+          aria-controls={open ? "menu-mobile" : undefined}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           onClick={() => setOpen((v) => !v)}
         >
@@ -86,7 +89,18 @@ export function Header() {
         </button>
       </div>
 
-      <div id="menu-mobile" hidden={!open} className="border-t border-line lg:hidden">
+      <LazyMotion features={domAnimation} strict>
+        <AnimatePresence initial={false}>
+          {open && (
+            <m.div
+              id="menu-mobile"
+              key="menu"
+              initial={reduce ? false : { height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+              className="overflow-hidden border-t border-line lg:hidden"
+            >
         <nav aria-label="Menu móvel" className="container-x py-4">
           <ul className="flex flex-col">
             {nav.map((item) => (
@@ -112,7 +126,10 @@ export function Header() {
             )}
           </div>
         </nav>
-      </div>
+      </m.div>
+          )}
+        </AnimatePresence>
+      </LazyMotion>
     </header>
   );
 }
